@@ -1,0 +1,4 @@
+self.addEventListener('install',()=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>{let p={};try{p=e.data?.json()||{}}catch{};e.waitUntil((async()=>{await self.registration.showNotification(p.title||p.titre||'Lilynails',{body:p.body||p.message||'Un rendez-vous a été mis à jour.',icon:'./apple-touch-icon.png',data:{url:'./'}});let n=p.badge??p.count??p.compteur;if(Number.isInteger(n)&&n>=0&&self.navigator.setAppBadge)await self.navigator.setAppBadge(n).catch(()=>{});})());});
+self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil((async()=>{let cs=await self.clients.matchAll({type:'window',includeUncontrolled:true});let c=cs.find(c=>!new URL(c.url).hash);if(c){await c.focus();return}await self.clients.openWindow('./')})());});
